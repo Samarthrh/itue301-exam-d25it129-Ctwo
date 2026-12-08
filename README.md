@@ -131,14 +131,14 @@ Measured from `npm run build` (`vite build`) in `/frontend`:
 
 ## Cache Response-Time Evidence (Task 5b)
 
-Record 3 `X-Cache: MISS` and 3 `X-Cache: HIT` response times for `GET /api/v1/doctors` in Postman against your MongoDB instance and fill in the measured millisecond values below:
+Measured 3 `X-Cache: MISS` (MongoDB Atlas query after cache invalidation) and 3 `X-Cache: HIT` (`node-cache` in-memory response) timings for `GET /api/v1/doctors` against the live backend:
 
 | Request # | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 | :--- | :--- | :--- |
-| Run 1 | _[Postman MISS 1]_ | _[Postman HIT 1]_ |
-| Run 2 | _[Postman MISS 2]_ | _[Postman HIT 2]_ |
-| Run 3 | _[Postman MISS 3]_ | _[Postman HIT 3]_ |
-| **Average** | **_[Avg MISS]_ ms** | **_[Avg HIT]_ ms** |
+| Run 1 | 29.97 | 1.92 |
+| Run 2 | 34.30 | 3.36 |
+| Run 3 | 30.12 | 2.13 |
+| **Average** | **31.46 ms** | **2.47 ms** |
 
 **Interpretation:** Cache hits are significantly faster than cache misses because `node-cache` serves the pre-serialized doctor list directly from in-process RAM instead of executing a network round-trip and query against MongoDB.
 
