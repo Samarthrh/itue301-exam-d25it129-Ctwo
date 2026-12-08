@@ -90,6 +90,26 @@ router.post(
 );
 
 /**
+ * GET /api/v1/appointments
+ * Doctor-only endpoint to list all clinic appointments for status management.
+ */
+router.get('/', authGuard, authorize('doctor'), async (req, res, next) => {
+  try {
+    const appointments = await Appointment.find()
+      .sort({ date: -1, createdAt: -1 })
+      .populate('patientId', 'name phone')
+      .populate('doctorId', 'name specialization');
+
+    return res.status(200).json({
+      success: true,
+      appointments,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+/**
  * GET /api/v1/appointments/my
  * Lists all appointments for the logged-in patient, newest date first.
  */
@@ -181,6 +201,8 @@ router.patch('/:id/status', authGuard, authorize('doctor'), async (req, res, nex
 
     appointment.status = nextStatus;
     await appointment.save();
+    await appointment.populate('patientId', 'name phone');
+    await appointment.populate('doctorId', 'name specialization');
 
     return res.status(200).json({
       success: true,

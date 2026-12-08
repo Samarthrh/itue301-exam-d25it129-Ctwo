@@ -5,6 +5,8 @@ export default function NavBar() {
   const { user, token, role, logout } = useAuth();
   const navigate = useNavigate();
 
+  const homePath = token ? (role === 'doctor' ? '/doctor' : '/my-appointments') : '/';
+
   const handleLogout = () => {
     logout();
     navigate('/');
@@ -13,7 +15,7 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to="/" className="navbar-brand">
+        <Link to={homePath} className="navbar-brand">
           MediSlot
         </Link>
 
@@ -23,7 +25,7 @@ export default function NavBar() {
               Login
             </Link>
           )}
-          {token && (
+          {token && role !== 'doctor' && (
             <>
               <Link to="/book" className="nav-link">
                 Book Appointment
@@ -31,12 +33,12 @@ export default function NavBar() {
               <Link to="/my-appointments" className="nav-link">
                 My Appointments
               </Link>
-              {role === 'doctor' && (
-                <Link to="/doctor" className="nav-link">
-                  Doctor Panel
-                </Link>
-              )}
             </>
+          )}
+          {token && role === 'doctor' && (
+            <Link to="/doctor" className="nav-link">
+              Doctor Panel
+            </Link>
           )}
         </nav>
 

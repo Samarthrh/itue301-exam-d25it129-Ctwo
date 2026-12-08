@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -14,8 +14,12 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
-  const { login } = useAuth();
+  const { token, role, login } = useAuth();
   const navigate = useNavigate();
+
+  if (token) {
+    return <Navigate to={role === 'doctor' ? '/doctor' : '/my-appointments'} replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();

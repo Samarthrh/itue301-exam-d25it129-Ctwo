@@ -70,7 +70,7 @@ export default function BookAppointmentPage() {
       : selectedDoctor.consultationFee
     : null;
 
-  const todayISO = new Date().toISOString().split('T')[0];
+  const todayISO = new Date().toLocaleDateString('en-CA');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
